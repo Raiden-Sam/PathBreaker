@@ -41,3 +41,39 @@ The risk implementation runs Dijkstra separately for each non-entry asset. A sin
 - JSON makes small, fictional networks easy to inspect and reproduce. Explicit size limits keep the local workload bounded but restrict larger scenarios.
 - Static HTML reports open without a server. They show precomputed scenarios and must be regenerated after model or input changes.
 - NetworkX provides reference results for graph checks. The benchmark covers the tested graph collection and does not guarantee agreement for every graph.
+
+## Scenario data model
+
+The relationships below describe JSON records. A host ID is unique within a scenario. Each directed source and target pair can occur only once in that scenario.
+
+```mermaid
+erDiagram
+    SCENARIO ||--|{ HOST : contains
+    SCENARIO ||--o{ EDGE : defines
+    HOST ||--o{ EDGE : originates
+    HOST ||--o{ EDGE : receives
+    SCENARIO {
+        string name
+        string entry
+        int seed
+    }
+    HOST {
+        string id
+        string zone
+        string[] services
+        int patch_age_days
+        int value
+    }
+    EDGE {
+        string source
+        string target
+        string technique
+        int cost
+    }
+```
+
+The seed and V2 fields are optional in the common schema. V2 host extensions include highest CVSS, exposed services and a stored administrator credential flag. An edge denotes an assumed possible transition, with effort from 1 through 10. Results depend on the modeled entry, edges and costs.
+
+## Additional complexity notes
+
+With positive weights and binary heaps, weighted Brandes runs one shortest-path search and a dependency accumulation per source, giving an O(V(V + E) log V) bound. For Yen's algorithm, up to k paths can generate O(kV) spur searches, each with Dijkstra cost. Graph copying, comparing candidate paths and maintaining the candidate queue add work. These estimates describe the algorithms and do not predict measured wall-clock times.
