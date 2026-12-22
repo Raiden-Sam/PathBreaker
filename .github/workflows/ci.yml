@@ -1,0 +1,66 @@
+name: PathBreaker CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Python 3.13 / full test suite
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PYTHONUTF8: "1"
+      PYTHONUNBUFFERED: "1"
+      BROWSER: /bin/true
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install and check dependencies
+        run: |
+          python -m pip install -r requirements.txt
+          python -m pip check
+
+      - name: Prepare local output directories and validate the office
+        run: |
+          mkdir -p data models reports scenarios/generated scenarios/generated_v2
+          python -m pathbreaker.cli validate
+
+      - name: Rebuild original scenarios and training data
+        run: |
+          python -m pathbreaker.generator
+          python -m pathbreaker.dataset
+          test -s data/training_data.csv
+
+      - name: Train original pipeline
+        run: |
+          python -m pathbreaker.train
+          ls -lh models
+
+      - name: Rebuild V2 scenarios and training data
+        run: |
+          python -m pathbreaker.generator_v2
+          python -m pathbreaker.dataset_v2
+          test -s data/training_data_v2.csv
+
+      - name: Train V2 pipeline
+        run: |
+          python -m pathbreaker.train_v2
+          test -s models/priority_model_v2.joblib
+
+      - name: Run all tests including Hypothesis
+        run: python -m pytest -q -ra
