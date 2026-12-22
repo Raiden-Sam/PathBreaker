@@ -1,0 +1,34 @@
+# Local Python tools
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.hypothesis/
+.coverage*
+htmlcov/
+.vscode/
+.idea/
+*.log
+*.bak
+*.zip
+Thumbs.db
+.DS_Store
+
+# Private settings and keys
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Reproducible simulation outputs and local trained models
+/scenarios/generated*/
+/data/
+/models/
+/reports/
+*.joblib
+*.pkl
+*.pickle
