@@ -9,7 +9,13 @@ Use Python 3.13, Git and the [clean setup instructions](../README.md#quick-start
 1. Record `git rev-parse --short HEAD` and the output of `python -m pathbreaker.cli analyze`.
 2. Close the terminal. Reopen PowerShell at the same project root and run `.\.venv\Scripts\Activate.ps1`.
 3. Run `python -m pathbreaker.cli validate` and repeat the analysis. Expect 8 reachable hosts, cost 5 and two routes in the original office. Confirm the target and inputs match.
-4. Record the outcome with the release commit. This is a verification procedure, not a recorded restart result.
+4. Record the result and the revision under test.
+
+### Windows restart result before tagging
+
+After restarting VS Code, validation reported 8 hosts and 8 connections. All 8 hosts were reachable from web01. The two routes to db01 cost 5 and 10, matching the earlier baseline. The minimum cut contained two incoming links to db01. All 115 tests passed in 6.67 seconds. Git reported a clean working tree synchronized with origin/main.
+
+[CI run 3](https://github.com/Raiden-Sam/PathBreaker/actions/runs/51152936199) passed for the documentation revision 63fad8a. The release tag has its own workflow run.
 
 ## Back up and recover
 

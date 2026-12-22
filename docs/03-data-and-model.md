@@ -10,6 +10,14 @@ The scenario labels use simulated isolation impact. The office dashboard flags h
 
 The 12 inputs are asset value, patch age, incoming and outgoing degree, betweenness centrality, reachability, entry cost, network size, zone, highest CVSS, exposed service count and stored administrator credential indicator. Host IDs, scenario seeds and the simulated outcome are excluded from model inputs.
 
+## Training and labeling details
+
+For each non-entry host, remove it and its incident edges in a simulation. Compute the percentage decrease in reachable asset value, excluding the entry from both sums. If the baseline is zero, assign zero impact. Label a host high priority when the decrease is at least 15%.
+
+The V2 pipeline one-hot encodes zone and passes the remaining features through. It fits a 200-tree random forest with balanced class weights and random state 42. Five-fold GroupKFold uses scenario seed as the group. Encoding and training happen inside each training fold. Evaluation checks for overlapping scenarios.
+
+If multiple assets tie at the fifth position, the metric averages over uniform tie-breaking for the remaining slots. This allows fractional expected hits. Each scenario contributes equally to the final mean.
+
 ## Held-out results
 
 Precision@5 measures the fraction of the five review positions occupied by high-priority assets. Each fold held out 60 entire networks. The final saved model was trained on all 300 networks after evaluation.
