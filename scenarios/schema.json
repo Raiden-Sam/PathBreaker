@@ -1,0 +1,111 @@
+
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PathBreaker Network Scenario",
+  "type": "object",
+  "required": ["name", "entry", "nodes", "edges"],
+  "additionalProperties": false,
+
+  "properties": {
+     "seed": {
+        "type": "integer",
+        "minimum": 0
+    },
+     "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "entry": {
+      "type": "string",
+      "minLength": 1
+    },
+    "nodes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "zone",
+          "services",
+          "patch_age_days",
+          "value"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "zone": {
+            "type": "string",
+            "minLength": 1
+          },
+          "services": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "patch_age_days": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "value": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+          },
+          "highest_cvss": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10
+          },
+          "exposed_services": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                  "type": "string",
+                  "minLength": 1
+              }
+          },
+          "stored_admin_credentials": {
+              "type": "boolean"
+          }
+        }
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "source",
+          "target",
+          "technique",
+          "cost"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "target": {
+            "type": "string",
+            "minLength": 1
+          },
+          "technique": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cost": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          }
+        }
+      }
+    }
+  }
+}

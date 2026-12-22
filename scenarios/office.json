@@ -1,0 +1,25 @@
+
+{
+  "name": "Fictional Office Network",
+  "entry": "web01",
+  "nodes": [
+    {"id": "web01", "zone": "DMZ", "services": ["HTTP"], "patch_age_days": 30, "value": 5},
+    {"id": "vpn01", "zone": "DMZ", "services": ["VPN"], "patch_age_days": 20, "value": 6},
+    {"id": "app01", "zone": "Internal", "services": ["API"], "patch_age_days": 90, "value": 7},
+    {"id": "ws01", "zone": "Office", "services": ["SMB"], "patch_age_days": 60, "value": 3},
+    {"id": "ad01", "zone": "Internal", "services": ["LDAP"], "patch_age_days": 120, "value": 10},
+    {"id": "fs01", "zone": "Internal", "services": ["SMB"], "patch_age_days": 45, "value": 7},
+    {"id": "db01", "zone": "Secure", "services": ["SQL"], "patch_age_days": 150, "value": 10},
+    {"id": "jump01", "zone": "Admin", "services": ["SSH"], "patch_age_days": 15, "value": 9}
+  ],
+  "edges": [
+    {"source": "web01", "target": "app01", "technique": "service_exploitation", "cost": 3},
+    {"source": "app01", "target": "db01", "technique": "credential_reuse", "cost": 2},
+    {"source": "web01","target": "vpn01","technique": "vpn_access","cost": 2},
+    {"source": "vpn01", "target": "ws01", "technique": "remote_access", "cost": 2},
+    {"source": "ws01", "target": "ad01", "technique": "credential_reuse", "cost": 3},
+    {"source": "ad01", "target": "fs01", "technique": "admin_share", "cost": 2},
+    {"source": "ad01", "target": "jump01", "technique": "privileged_access", "cost": 2},
+    {"source": "jump01", "target": "db01", "technique": "admin_access", "cost": 1}   
+  ]
+}
