@@ -48,6 +48,33 @@ python -m pytest -q -ra
 
 The local Windows run passed 115 tests. [GitHub Actions](https://github.com/Raiden-Sam/PathBreaker/actions/workflows/ci.yml) also rebuilds both pipelines and runs pytest on Ubuntu with Python 3.13. The first run passed in 49 seconds.
 
+## One-click launcher (Windows)
+
+After completing the initial setup and rebuilding both machine
+learning models, double-click `Launch.bat` in the project root.
+
+The launcher automatically generates and opens four interactive
+dashboards in a single browser tab.
+
+| Dashboard | Description |
+|---|---|
+| Office Network | Network topology and remediation simulations |
+| Zone Map | Security zones, attack paths and minimum cuts |
+| Remediation Budget | Budget allocation and risk reduction |
+| V2 Scores & Explanations | ML prioritization and Shapley explanations |
+
+### Requirements
+
+- Windows
+- Python 3.13
+- Configured virtual environment (.venv)
+- Installed dependencies
+- Both trained ML models
+
+No manual virtual environment activation is required when using
+the launcher.
+
+
 ## Explore the reports
 
 | Command | Output |
